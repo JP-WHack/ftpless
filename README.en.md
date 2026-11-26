@@ -1,32 +1,21 @@
-<div align="center">
-
 # ftpless
 
-**Upload files to your server over SSH when FTP is unavailable**
+> Upload to your server over SSH when FTP is unavailable.
 
-![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-macOS_%7C_Linux_%7C_Windows-4E5D6C?style=for-the-badge)
-![Dependencies](https://img.shields.io/badge/Dependencies-None-2D3748?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge)
-
-</div>
-
----
-
-## 📖 Overview
-
-Upload files to a server over SSH (rsync / scp) when FTP is not available.
-
-If your hosting provider's FTP or web file manager is down for maintenance, you can still upload as long as you can connect over SSH. Use the interactive menu or the command line.
+`Python 3.9+`&nbsp;&nbsp;`Zero dependencies`&nbsp;&nbsp;`MIT`
 
 [日本語](README.md)
 
-- OS: macOS / Linux / Windows / WSL / BSD
-- Requirements: Python 3.9+, OpenSSH client (ssh / scp). rsync is optional
-- No dependencies (standard library only; colors if `rich` is installed)
-- Nothing to install on the server
+───────────────
 
-The interactive menu is in Japanese. The command line works the same for everyone.
+## Overview
+
+A tool for uploading files to a server over SSH (rsync / scp) when FTP is not available. Even when a shared host's FTP or file manager is down for maintenance, you can upload as long as SSH works. Drive it from the interactive menu or straight from the command line.
+
+- Platforms: macOS / Linux / Windows / WSL / BSD
+- Requires: Python 3.9+, an OpenSSH client (ssh / scp). rsync is optional
+- No dependencies (standard library only; colored output if `rich` is present)
+- Nothing to install on the server
 
 ## Install
 
@@ -42,74 +31,52 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/JP-WHack/ftpless/main/install.ps1 | iex
 ```
 
-Without installing:
+Installs to `~/.local/share/ftpless` (`%LOCALAPPDATA%\ftpless` on Windows) and adds the `ftpless` command. No admin rights required. You can also run it in place with `sh ftpless` (`ftpless.cmd` on Windows).
+
+## Usage
 
 ```sh
-git clone https://github.com/JP-WHack/ftpless.git
-cd ftpless
-sh ftpless            # macOS / Linux / WSL / BSD
-ftpless.cmd           # Windows
+ftpless
 ```
+
+The first run starts a setup wizard for the host, port, user, key, remote directory, and local folder. A good first pass is 4 (connection test), 5 (dry run), then 1 (upload).
+
+| Method | Behaviour |
+|---|---|
+| `auto` (default) | rsync when available on both sides, otherwise scp after confirmation |
+| `rsync` | transfers only differences |
+| `scp` | transfers everything and overwrites. Used on Windows |
 
 ## Command line
 
 ```sh
-ftpless                           # interactive menu
 ftpless test                      # connection test
-ftpless dry-run ./dist            # show what would be uploaded
-ftpless upload ./dist -y          # upload without prompting
-ftpless upload ./site --host example.com -p 2222 -u alice \
-    -i ~/.ssh/id_ed25519 --to public_html/ --mkdir -y
+ftpless dry-run ./dist            # preview transfer (no upload)
+ftpless upload ./dist -y          # upload without confirmation
 ftpless config                    # show config location and contents
 ```
 
-Precedence: flags, then environment variables, then the config file. Flags and environment variables are never saved.
-
-| Flag | Env var | Meaning |
+| Option | Env var | Meaning |
 |---|---|---|
-| `--host` | `FTPLESS_HOST` | host |
+| `--host` | `FTPLESS_HOST` | host name |
 | `-p`, `--port` | `FTPLESS_PORT` | port |
-| `-u`, `--user` | `FTPLESS_USER` | user |
-| `-i`, `--key` | `FTPLESS_KEY` | private key (default: ssh-agent / default keys) |
-| `-t`, `--to` | `FTPLESS_REMOTE_DIR` | remote directory, absolute or relative to the remote home |
-| `--base` | `FTPLESS_BASE` | allowed upload root (default: remote home) |
+| `-u`, `--user` | `FTPLESS_USER` | user name |
+| `-i`, `--key` | `FTPLESS_KEY` | private key (falls back to ssh-agent / default keys) |
+| `-t`, `--to` | `FTPLESS_REMOTE_DIR` | remote directory |
 | `-m`, `--method` | `FTPLESS_METHOD` | `auto` / `rsync` / `scp` |
 | `--mkdir` | | create the remote directory if missing |
-| `-y`, `--yes` | | no confirmation (required when not on a terminal) |
-| `--plain` | `NO_COLOR` | no colors |
-| `--config-dir` | `FTPLESS_CONFIG_DIR` | settings and history location |
-| | `FTPLESS_SCP_LEGACY=1` | use the legacy SCP protocol (`scp -O`) for servers without SFTP |
+| `-y`, `--yes` | | skip confirmation (required when not run from a terminal) |
 
-Exit codes: `0` success, `1` failure, `2` missing settings or bad arguments, `130` interrupted.
+Values are resolved in order: options, environment variables, config file. Exit codes: `0` success, `1` failure, `2` missing config/args, `130` interrupted.
 
-## Behavior
+## Safety
 
-- A folder source uploads the folder's contents. Hidden files such as `.htaccess` are included.
-- Existing files are overwritten. Files that exist only on the server are never deleted (no `--delete`).
-- Host key checking is never disabled. Uploads are limited to the allowed root.
-- Private key contents and passwords are never stored.
-
-## Config
-
-`~/.config/ftpless/` on macOS / Linux (`$XDG_CONFIG_HOME` is honored), `%APPDATA%\ftpless\` on Windows.
-
-## Uninstall
-
-```sh
-sh ~/.local/share/ftpless/uninstall.sh            # --purge also removes settings
-```
-
-```powershell
-& "$env:LOCALAPPDATA\ftpless\uninstall.ps1"       # -Purge also removes settings
-```
+Host key verification is never disabled. Files on the server are never deleted. The upload target is limited to the configured scope. Private key contents and passwords are never stored.
 
 ## License
 
-MIT
+MIT License — free for anyone to use, modify, and redistribute. See [LICENSE](LICENSE).
 
----
+───────────────
 
-<div align="center">
-  <sub><i>No FTP? SSH is enough.</i></sub><br>
-  <sub>© 2026 <a href="https://github.com/JP-WHack">JP-WHack</a></sub>
-</div>
+<sub>MIT License · JP-WHack</sub>
