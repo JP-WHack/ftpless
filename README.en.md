@@ -1,4 +1,19 @@
+<div align="center">
+
 # ftpless
+
+**Upload files to your server over SSH when FTP is unavailable**
+
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-macOS_%7C_Linux_%7C_Windows-4E5D6C?style=for-the-badge)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-2D3748?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge)
+
+</div>
+
+---
+
+## 📖 Overview
 
 Upload files to a server over SSH (rsync / scp) when FTP is not available.
 
@@ -91,3 +106,10 @@ sh ~/.local/share/ftpless/uninstall.sh            # --purge also removes setting
 ## License
 
 MIT
+
+---
+
+<div align="center">
+  <sub><i>No FTP? SSH is enough.</i></sub><br>
+  <sub>© 2026 <a href="https://github.com/JP-WHack">JP-WHack</a></sub>
+</div>

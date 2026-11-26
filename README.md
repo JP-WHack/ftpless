@@ -1,4 +1,19 @@
+<div align="center">
+
 # ftpless
+
+**FTP が使えないときに、SSH 経由でサーバーへアップロードする CLI ツール**
+
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-macOS_%7C_Linux_%7C_Windows-4E5D6C?style=for-the-badge)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-2D3748?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-3DA639?style=for-the-badge)
+
+</div>
+
+---
+
+## 📖 概要
 
 FTP が使えないときに、SSH 経由（rsync / scp）でサーバーへファイルをアップロードするツールです。
 
@@ -11,7 +26,7 @@ FTP が使えないときに、SSH 経由（rsync / scp）でサーバーへフ�
 - 依存パッケージなし（標準ライブラリのみ。rich があればカラー表示）
 - サーバー側に追加のインストールは不要
 
-## インストール
+## 📥 インストール
 
 macOS / Linux / WSL / BSD:
 
@@ -38,7 +53,7 @@ ftpless.cmd           # Windows
 
 ZIP でダウンロードした場合も同じです。実行権限は不要です。
 
-## 使い方
+## 💻 使い方
 
 ```sh
 ftpless
@@ -95,7 +110,7 @@ ftpless
 | `rsync` | 差分のみ転送 |
 | `scp` | すべて転送して上書き。Windows ではこちらを使用 |
 
-## コマンドライン
+## ⌨️ コマンドライン
 
 ```sh
 ftpless test                      # 接続テスト
@@ -145,7 +160,7 @@ GitHub Actions で使う例:
 
 `SSH_KNOWN_HOSTS` には `ssh-keyscan -p <ポート> <ホスト>` の出力を、フィンガープリントを確認したうえで登録してください。
 
-## レンタルサーバーの設定例
+## 🗄️ レンタルサーバーの設定例
 
 | サーバー | ポート | ホスト名の例 | 公開フォルダの例（ホームからの相対パス） |
 |---|---|---|---|
@@ -159,7 +174,7 @@ GitHub Actions で使う例:
 
 プランや時期によって変わることがあるため、各社のマニュアルで確認してください。事前にコントロールパネルで SSH を有効にし、公開鍵を登録しておく必要があります。
 
-## 設定ファイル
+## ⚙️ 設定ファイル
 
 | OS | 場所 |
 |---|---|
@@ -168,7 +183,7 @@ GitHub Actions で使う例:
 
 `config.toml` に接続設定、`history.jsonl` に転送履歴、`logs/` に実行ログを保存します。秘密鍵はパスのみ保存し、ログでは伏せ字にします。複数のサイトを使い分ける場合は `--config-dir` で保存先を分けてください。
 
-## エラーと対処
+## 🔍 エラーと対処
 
 エラー時は原因と対処を表示します。主なもの:
 
@@ -183,14 +198,14 @@ GitHub Actions で使う例:
 
 パスフレーズ付きの鍵も使えます。`~/.ssh/config` の設定（ProxyJump など）も反映されます。
 
-## 安全面
+## 🔒 安全面
 
 - ホスト鍵の検証を無効にしません。
 - サーバー上のファイルを削除しません。
 - アップロード先はホームなど指定した範囲の中に限ります。空白やシェルの特殊文字を含むパスは受け付けません。
 - 秘密鍵の内容やパスワードを保存しません。
 
-## アンインストール
+## 🧹 アンインストール
 
 ```sh
 sh ~/.local/share/ftpless/uninstall.sh            # --purge で設定・履歴も削除
@@ -200,7 +215,7 @@ sh ~/.local/share/ftpless/uninstall.sh            # --purge で設定・履歴�
 & "$env:LOCALAPPDATA\ftpless\uninstall.ps1"       # -Purge で設定・履歴も削除
 ```
 
-## 開発
+## 🧪 開発
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
@@ -208,6 +223,13 @@ pip install -e '.[dev,color]'
 pytest
 ```
 
-## ライセンス
+## 📄 ライセンス
 
 MIT
+
+---
+
+<div align="center">
+  <sub><i>FTP が無くても、SSH さえあれば。</i></sub><br>
+  <sub>© 2026 <a href="https://github.com/JP-WHack">JP-WHack</a></sub>
+</div>
