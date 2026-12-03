@@ -1,6 +1,6 @@
 # ftpless
 
-> Upload to your server over SSH when FTP is unavailable.
+> Upload to your server over SSH when FTP is down — zero dependencies.
 
 `Python 3.9+`&nbsp;&nbsp;`Zero dependencies`&nbsp;&nbsp;`MIT`
 

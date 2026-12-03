@@ -1,6 +1,6 @@
 # ftpless
 
-> FTP が使えないときに、SSH 経由でサーバーへアップロードする CLI。
+> FTP が落ちていても、SSH さえ通ればアップロードできる依存ゼロの CLI。
 
 `Python 3.9+`&nbsp;&nbsp;`Zero dependencies`&nbsp;&nbsp;`MIT`
 
